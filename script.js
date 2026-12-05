@@ -1,5 +1,5 @@
 // Replace this sample with the shop's WhatsApp number, including country code.
-const WHATSAPP_NUMBER = '8015640741';
+const WHATSAPP_NUMBER = '918015640741';
 
 const products = [
   {
