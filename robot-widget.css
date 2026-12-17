@@ -1,0 +1,186 @@
+
+/* ROBOT STAGE */
+
+.robot-stage {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ROBOT IMAGES */
+
+.robot-character {
+    position: absolute;
+    bottom: 0;
+    width: 190px;
+    height: 255px;
+    object-fit: contain;
+    z-index: 2;
+
+    transition:
+        left 5s ease-in-out,
+        right 5s ease-in-out;
+
+    will-change: left, right, transform;
+}
+
+/* Initial positions */
+
+.robot-left {
+    left: -220px;
+}
+
+.robot-right {
+    right: -220px;
+}
+
+/* ENTRY POSITIONS */
+
+.robot-stage.meet .robot-left {
+    left: calc(50% - 190px);
+}
+
+.robot-stage.meet .robot-right {
+    right: calc(50% - 190px);
+}
+
+/* WALKING EFFECT */
+
+.robot-stage.walking .robot-left {
+    animation: walkLeft .45s infinite alternate ease-in-out;
+}
+
+.robot-stage.walking .robot-right {
+    animation: walkRight .45s infinite alternate ease-in-out;
+}
+
+@keyframes walkLeft {
+    from { transform: translateY(0) rotate(-2deg); }
+    to { transform: translateY(-7px) rotate(2deg); }
+}
+
+@keyframes walkRight {
+    from { transform: translateY(0) rotate(2deg); }
+    to { transform: translateY(-7px) rotate(-2deg); }
+}
+
+/* TALKING */
+
+.robot-stage.talking .robot-character {
+    animation: talkingMove 1s infinite alternate ease-in-out;
+}
+
+@keyframes talkingMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+/* CROSS EXIT */
+
+.robot-stage.exit-cross .robot-left {
+    left: calc(100% + 220px);
+}
+
+.robot-stage.exit-cross .robot-right {
+    right: calc(100% + 220px);
+}
+
+/* DIALOGUE */
+
+.speech-bubble {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translate(-50%, 10px);
+
+    width: max-content;
+    max-width: 90%;
+    padding: 14px 20px;
+
+    background: white;
+    border: 3px solid #f28bb9;
+    border-radius: 22px;
+
+    color: #c52d78;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.6;
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(201,74,139,.18);
+
+    opacity: 0;
+    visibility: hidden;
+    z-index: 10;
+
+    transition: .4s ease;
+}
+
+.speech-bubble.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+
+    width: 16px;
+    height: 16px;
+
+    background: white;
+    border-right: 3px solid #f28bb9;
+    border-bottom: 3px solid #f28bb9;
+
+    transform: translateX(-50%) rotate(45deg);
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .robot-stage {
+        height: 225px;
+    }
+
+    .robot-character {
+        width: 135px;
+        height: 195px;
+    }
+
+    .robot-stage.meet .robot-left {
+        left: calc(50% - 140px);
+    }
+
+    .robot-stage.meet .robot-right {
+        right: calc(50% - 140px);
+    }
+
+    .speech-bubble {
+        font-size: 12px;
+        padding: 10px 13px;
+        max-width: 92%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .robot-stage.walking .robot-character,
+    .robot-stage.talking .robot-character {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-character { transition: none; }
+}
+
+
