@@ -1475,4 +1475,22 @@ h2 em {
     width: 220px;
   }
 }
+/* Mobile: keep robot animation above hero sticker */
+@media (max-width: 700px) {
+
+    .hero-art {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-scribble {
+        z-index: 1;
+    }
+
+    .robot-stage {
+        position: relative;
+        z-index: 5;
+    }
+
+}
 
