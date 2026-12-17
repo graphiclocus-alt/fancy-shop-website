@@ -182,5 +182,32 @@
 @media (prefers-reduced-motion: reduce) {
   .robot-character { transition: none; }
 }
+/* Responsive Robot Speech Bubble */
+@media screen and (max-width: 700px) {
 
+    .speech-bubble {
+        position: absolute;
+
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, 10px);
+
+        width: max-content;
+        max-width: calc(100% - 20px);
+        min-width: 0;
+
+        padding: clamp(8px, 2.5vw, 12px);
+        font-size: clamp(11px, 3.2vw, 14px);
+        line-height: 1.4;
+
+        text-align: center;
+        overflow-wrap: break-word;
+
+        z-index: 10;
+    }
+
+    .speech-bubble.show {
+        transform: translate(-50%, 0);
+    }
+}
 
